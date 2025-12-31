@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spell Tutor - Learn to Spell!</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Confetti Container -->
+    <div id="confetti-container"></div>
+    
+    <!-- Particle Background -->
+    <div id="particles"></div>
+    
+    <div class="container">
+        
+        <!-- Screen 1: Name Entry -->
+        <div id="nameScreen" class="screen active">
+            <div class="welcome-card">
+                <h1 class="app-title">✏️ Spell Tutor</h1>
+                <p class="app-subtitle">Learn to spell, one letter at a time!</p>
+                
+                <div class="name-form">
+                    <label for="usernameInput">What's your name?</label>
+                    <input 
+                        type="text" 
+                        id="usernameInput" 
+                        placeholder="Enter your name" 
+                        maxlength="20"
+                        autocomplete="off"
+                    >
+                    
+                    <label for="ageInput">How old are you?</label>
+                    <select id="ageInput">
+                        <option value="10">10 years old</option>
+                        <option value="11">11 years old</option>
+                        <option value="12">12 years old</option>
+                        <option value="13">13 years old</option>
+                        <option value="14">14 years old</option>
+                        <option value="15">15 years old</option>
+                    </select>
+                    
+                    <button class="btn btn-primary" id="nameSubmitBtn">Let's Start!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 2: Letter Selection -->
+        <div id="letterScreen" class="screen">
+            <div class="letter-selection-card">
+                <div class="user-greeting">
+                    <h2>Hi, <span id="playerName"></span>! 👋</h2>
+                    <p>Choose a letter to practice spelling</p>
+                </div>
+                
+                <div class="alphabet-grid" id="alphabetGrid">
+                    <!-- Letters will be dynamically inserted here -->
+                </div>
+                
+                <div class="progress-tracker" id="progressTracker">
+                    <div class="progress-text">Letters Completed: <span id="lettersCompleted">0</span>/26</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 3: Game Screen -->
+        <div id="gameScreen" class="screen">
+            <div class="game-header">
+                <div class="player-info">
+                    <span class="player-badge" id="playerBadge"></span>
+                    <span class="letter-badge">Letter: <strong id="currentLetter"></strong></span>
+                </div>
+                <div class="score-info">
+                    <span class="score-display">Score: <strong id="scoreValue">0</strong></span>
+                    <span class="progress-display">
+                        <span id="currentQ">1</span>/<span id="totalQ">15</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="game-content">
+                <div class="question-card">
+                    <div class="difficulty-badge" id="difficultyBadge">EASY</div>
+                    
+                    <div class="scrambled-display">
+                        <p class="instruction">Unscramble this word:</p>
+                        <div class="scrambled-word" id="scrambledWord">PELPA</div>
+                        <div class="points-indicator">
+                            <span id="questionPoints">1</span> point<span id="pointsPlural"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="answer-section">
+                        <input 
+                            type="text" 
+                            id="answerInput" 
+                            placeholder="Type the correct spelling..."
+                            autocomplete="off"
+                            spellcheck="false"
+                        >
+                        <div class="button-group">
+                            <button class="btn btn-primary btn-large" id="submitAnswerBtn">
+                                ✓ Submit Answer
+                            </button>
+                            <button class="btn btn-secondary" id="skipBtn">
+                                ⏭ Skip
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="feedback" id="feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 4: Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <div class="results-card">
+                <h1 class="results-title">🎉 Letter Complete!</h1>
+                
+                <div class="letter-completed">
+                    Letter <strong id="completedLetter"></strong> Finished!
+                </div>
+                
+                <div class="score-summary">
+                    <div class="final-score">
+                        <span class="score-number" id="finalScoreValue">0</span>
+                        <span class="score-max">/ 25 points</span>
+                    </div>
+                    
+                    <div class="score-breakdown">
+                        <p>✓ Correct: <strong id="correctCount">0</strong></p>
+                        <p>✗ Wrong: <strong id="wrongCount">0</strong></p>
+                    </div>
+                </div>
+                
+                <div class="performance-badge" id="performanceBadge">
+                    <!-- Performance message will be inserted here -->
+                </div>
+                
+                <div class="results-actions">
+                    <button class="btn btn-primary btn-large" id="nextLetterBtn">
+                        ➡️ Continue with Letter <span id="nextLetterDisplay"></span>
+                    </button>
+                    <button class="btn btn-secondary" id="retryLetterBtn">
+                        🔄 Retry Letter <span id="currentLetterRetry"></span>
+                    </button>
+                    <button class="btn btn-secondary" id="backToLettersBtn">
+                        📖 Choose Different Letter
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='confetti.js') }}"></script>
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
